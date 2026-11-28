@@ -66,8 +66,18 @@ endif()
 message("  - ${Green}Global Flag       ${White}: ${CMAKE_Fortran_FLAGS} ${Green}")
 message("${ColourReset}")
 
+## Compile Library ---------------------------------------------------------- ##
+
+##... Static library (lib/libbem2d.a)
+set(COMPILE_DYNAMIC_LIB False)
+
+#... Library
+set(LIB_NAME_bem2d bem2d)
+add_subdirectory(src)
+
 ## Compile Applications ----------------------------------------------------- ##
 
 #... Application
 set(APP_NAME_appBEM2D appBEM2D)
+set(APP_DEPEND_appBEM2D bem2d)
 add_subdirectory(applications/appBEM2D)
