@@ -1,3 +1,8 @@
+      ! File : appBEM2D.for
+      ! Description: Main program for 2-D radiation and diffraction problems of a general-shaped 2-D body by integral-equation method
+      ! Author : Y. T. CHEN, 1990
+      ! Modified by : M. LEON, 2026 
+      
       PROGRAM MAIN
       IMPLICIT DOUBLE PRECISION (A-H,K,O-Z)
       COMMON /PAI/ PI,PI05,PI2

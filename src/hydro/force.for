@@ -1,3 +1,9 @@
+      
+      ! File : force.for
+      ! Description: Subroutine to compute the hydrodynamic forces for a general-shaped 2-D body
+      ! Author : Y. T. CHEN, 1990
+      ! Modified by : M. LEON, 2026
+
       SUBROUTINE FORCE(NB,AK,IPRINT)
       IMPLICIT DOUBLE PRECISION (A-H,O-Y)
       IMPLICIT COMPLEX*16 (Z)

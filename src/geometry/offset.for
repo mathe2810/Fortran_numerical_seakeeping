@@ -1,3 +1,9 @@
+      
+      ! File : offset.for
+      ! Description: Subroutine to compute the offset geometry for a general-shaped 2-D body
+      ! Author : Y. T. CHEN, 1990
+      ! Modified by : M. LEON, 2026
+
       SUBROUTINE OFFSET(NB,NT,H0,SIG1,SIG2,OGD,KZZB,IPRINT)
       IMPLICIT DOUBLE PRECISION (A-H,K,O-Z)
 

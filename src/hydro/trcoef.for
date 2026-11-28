@@ -1,3 +1,9 @@
+      
+      ! File : trcoef.for
+      ! Description: Subroutine to compute the transmission and reflection coefficients for a general-shaped 2-D body
+      ! Author : Y. T. CHEN, 1990
+      ! Modified by : M. LEON, 2026
+
       SUBROUTINE TRCOEF(AK,IPRINT)
       IMPLICIT DOUBLE PRECISION (A-H,O-Y)
       IMPLICIT COMPLEX*16 (Z)

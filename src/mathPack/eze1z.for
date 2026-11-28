@@ -1,3 +1,9 @@
+      ! File : eze1z.for
+      ! Description: Subroutine to compute the exponential integral function for a general-shaped 2-D
+      !              body by integral-equation method
+      ! Author : Y. T. CHEN, 1990
+      ! Modified by : M. LEON, 2026
+
       SUBROUTINE EZE1Z(XX,YY,EC,ES)
       IMPLICIT DOUBLE PRECISION (A-H,O-Y)
       IMPLICIT COMPLEX*16 (Z)

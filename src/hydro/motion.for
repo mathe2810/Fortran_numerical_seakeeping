@@ -1,3 +1,9 @@
+      
+      ! File : motion.for
+      ! Description: Subroutine to compute the motion of a general-shaped 2-D body
+      ! Author : Y. T. CHEN, 1990
+      ! Modified by : M. LEON, 2026
+
       SUBROUTINE MOTION(AK,IPRINT)
       IMPLICIT DOUBLE PRECISION (A-H,K,O-Y)
       IMPLICIT COMPLEX*16 (Z)

@@ -1,3 +1,8 @@
+      ! File : solve.for
+        ! Description: Subroutine to solve the integral equation for 2-D radiation and diffraction problems of a general-shaped 2-D body by integral-equation method
+        ! Author : Y. T. CHEN, 1990
+        ! Modified by : M. LEON, 2026
+        
       SUBROUTINE SOLVE(NB,NT,AK)
       IMPLICIT DOUBLE PRECISION (A-H,O-Y)
       IMPLICIT COMPLEX*16 (Z)

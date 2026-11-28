@@ -1,3 +1,9 @@
+      
+      ! File : zsweep.for
+      ! Description: Subroutine to perform Gaussian elimination for a general-shaped 2-D body
+      ! Author : Y. T. CHEN, 1990
+      ! Modified by : M. LEON, 2026
+
       SUBROUTINE ZSWEEP(NDIM,N,ZA,ZB,NEQ,EPS)
       IMPLICIT DOUBLE PRECISION (A-H,O-Y)
       IMPLICIT COMPLEX*16 (Z)

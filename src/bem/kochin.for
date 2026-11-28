@@ -1,3 +1,8 @@
+      ! File : kochin.for
+      ! Description: Subroutine to compute Kochin function and accuracy check for 2-D radiation and diffraction problems of a general-shaped 2-D body by integral-equation method
+      ! Author : Y. T. CHEN, 1990
+      ! Modified by : M. LEON, 2026
+      
       SUBROUTINE KOCHIN(NB,AK,IPRINT)
       IMPLICIT DOUBLE PRECISION (A-H,O-Y)
       IMPLICIT COMPLEX*16 (Z)
