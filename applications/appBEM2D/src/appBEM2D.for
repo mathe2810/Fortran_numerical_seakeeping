@@ -50,7 +50,9 @@
       
       !GOTO 1
       
-      close(fidMotion)
+      close(IRAO)
+      close(IDIF)
+      close(IRAD)
       
     9 STOP
 
