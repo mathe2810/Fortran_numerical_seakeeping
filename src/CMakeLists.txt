@@ -10,7 +10,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     geometry/offset.for
 
     ##... Boundary integral equation
-    bem/sdsub.for
+    bem/sdsub.F90
     bem/sdcal.for
     bem/solve.for
     bem/kochin.for
