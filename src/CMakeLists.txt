@@ -7,7 +7,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     mathPack/eze1z.F90
 
     ##... Body geometry (Lewis form) & hydrostatics
-    geometry/offset.for
+    geometry/offset.F90
 
     ##... Boundary integral equation
     bem/sdsub.F90
