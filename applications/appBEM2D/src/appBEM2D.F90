@@ -39,6 +39,14 @@ Implicit None
     nPrint = 0
     iPrint = 1
 
+    !!... Version of the code (macros defined by config/config.cmake)
+#ifdef __GIT_BRANCH__
+    write(6, *) "Git branch : ", __GIT_BRANCH__
+#endif
+#ifdef __GIT_COMMIT_HASH__
+    write(6, *) "Git commit : ", __GIT_COMMIT_HASH__
+#endif
+
     !!... Input file : first argument of the command line, input.nml by default
     inputFile = "input.nml"
     if ( command_argument_count() >= 1 ) Call get_command_argument(1, inputFile)
