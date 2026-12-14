@@ -4,7 +4,7 @@ SET(ITEM_NAME   "bem2d")
 set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     ##... Linear solver & special functions
     mathPack/zsweep.F90
-    mathPack/eze1z.for
+    mathPack/eze1z.F90
 
     ##... Body geometry (Lewis form) & hydrostatics
     geometry/offset.for
