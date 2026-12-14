@@ -13,7 +13,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     bem/sdsub.F90
     bem/sdcal.F90
     bem/solve.F90
-    bem/kochin.for
+    bem/kochin.F90
 
     ##... Hydrodynamic forces & motions
     hydro/force.for
