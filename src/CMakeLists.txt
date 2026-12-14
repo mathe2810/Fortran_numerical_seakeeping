@@ -12,7 +12,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     ##... Boundary integral equation
     bem/sdsub.F90
     bem/sdcal.F90
-    bem/solve.for
+    bem/solve.F90
     bem/kochin.for
 
     ##... Hydrodynamic forces & motions

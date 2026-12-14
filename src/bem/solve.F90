@@ -1,0 +1,103 @@
+!! ---------------------------------------------------------------------
+!! File : solve.F90
+!! Description: Assembles and solves the discretized boundary integral
+!!              equation for the 4 problems at once :
+!!                ( C delta_ij + D_ij ) phi_j = S_ij (dphi/dn)_j
+!!              m = 1, 2, 3 : radiation (sway, heave, roll), dphi/dn = n_m
+!!              m = 4       : scattering potential (incident + diffraction)
+!!              NT >= NB rows (extra points on the waterline against
+!!              irregular frequencies) -> least squares (normal equations).
+!! Author : Y. T. CHEN, 1990
+!! Modified by : M. LEON, 2026 (free form)
+!! ---------------------------------------------------------------------
+Subroutine SOLVE( nb, nt, ak )
+    Implicit None
+    Integer, intent(in) :: nb, nt
+    Real(8), intent(in) :: ak
+    !!... Dimensions
+    Integer, parameter :: MX = 105, NP = 100, NQ = 101, NEQ = 4
+    Real(8), parameter :: SML = 1.0d-14
+    !!... Shared data
+    Real(8) :: pi, pi05, pi2
+    Common /PAI/ pi, pi05, pi2
+    Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
+    Common /ELM/ xp, yp, xq, yq
+    Real(8) :: vn(3, NP)
+    Common /VN2/ vn
+    Complex(8) :: zfi(4, NP)
+    Common /FAI/ zfi
+    !!... Local variables
+    Integer    :: i, j, k, m
+    Complex(8) :: zsa(MX, NP), zsb(MX, NEQ), zaa(NP, NP), zbb(NP, NEQ)
+    Complex(8) :: zs(NP), zd(NP), z0, zi
+    Real(8)    :: ss(NP), dd(NP)
+
+    z0 = (0.0d0, 0.0d0)
+    zi = (0.0d0, 1.0d0)
+    do i = 1, nb
+        do j = 1, nb
+            zaa(i, j) = z0
+        end do
+        do m = 1, NEQ
+            zbb(i, m) = z0
+        end do
+    end do
+
+    !!... C(P) = 1/2 on the body (x 2 pi = pi), 0 for the extra points
+    do i = 1, nt
+        do j = 1, nb
+            zsa(i, j) = z0
+        end do
+        do m = 1, NEQ
+            zsb(i, m) = z0
+        end do
+        if ( i <= nb ) zsa(i, i) = cmplx(pi, 0.0d0, kind = 8)
+    end do
+
+    !!... Influence coefficients for each collocation point
+    loopCollocation: do i = 1, nt
+        Call SDSUB( xp(i), yp(i), nb, ss, dd )
+        Call SDCAL( xp(i), yp(i), ak, nb, zs, zd )
+
+        do j = 1, nb
+            zsa(i, j) = zsa(i, j) + dd(j) + zd(j)
+        end do
+
+        !!... Radiation : dphi/dn = n_m
+        do m = 1, 3
+            do j = 1, nb
+                zsb(i, m) = zsb(i, m) + (ss(j) + zs(j)) * vn(m, j)
+            end do
+        end do
+
+        !!... Scattering : right-hand side = 2 pi * incident wave potential
+        zsb(i, 4) = pi2 * exp(-ak * (yp(i) - zi * xp(i)))
+    end do loopCollocation
+
+    !!... Normal equations : zaa = zsa^T zsa,  zbb = zsa^T zsb
+    do i = 1, nb
+        do j = 1, nb
+            do k = 1, nt
+                zaa(i, j) = zaa(i, j) + zsa(k, i) * zsa(k, j)
+            end do
+        end do
+        do m = 1, NEQ
+            do k = 1, nt
+                zbb(i, m) = zbb(i, m) + zsa(k, i) * zsb(k, m)
+            end do
+        end do
+    end do
+
+    Call ZSWEEP( NP, nb, zaa, zbb, NEQ, SML )
+    if ( abs(zaa(1, 1)) < SML ) write(6, 600)
+600 format(//10X,'*** ERROR: ZSWEEP IN SUBROUTINE (SOLVE)', &
+        &    ' WAS ABNORMALLY DONE.',/23X,'PLEASE CHECK!'///)
+
+    !!... Potentials on the panels
+    do m = 1, NEQ
+        do i = 1, nb
+            zfi(m, i) = zbb(i, m)
+        end do
+    end do
+
+End Subroutine
