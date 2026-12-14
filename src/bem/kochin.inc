@@ -8,17 +8,20 @@
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
-Subroutine KOCHIN( nb, ak, iPrint )
+Subroutine KOCHIN( body, ak, iPrint )
     Use modCom, only : pi
-    Use modGeometry, only : xq, yq, vn
+    Use modGeometry, only : typLewisSection
     Implicit None
-    Integer, intent(in) :: nb, iPrint
+    Type(typLewisSection), intent(in) :: body
+    Integer, intent(in) :: iPrint
     Real(8), intent(in) :: ak
     !!... Local variables
     Integer    :: i, j, m
     Real(8)    :: aBar(3), eps(3), dx, dy, d, cDel, sDel, rtd
     Complex(8) :: z0, zi, zeta, zeOld, zeNew, zSub
     Complex(8) :: zffa, zfga, zffb, zfgb, zSym, zAnt, zhra, zhrb
+
+    Associate( nb => body%nb, xq => body%xq, yq => body%yq, vn => body%vn )
 
     z0 = (0.0d0, 0.0d0)
     zi = (0.0d0, 1.0d0)
@@ -55,6 +58,8 @@ Subroutine KOCHIN( nb, ak, iPrint )
         zha(4) = zha(4) - zfi(4, j) * zfga
         zhb(4) = zhb(4) - zfi(4, j) * zfgb
     end do loopPanel
+
+    End Associate
 
     !!... Amplitude ratio and phase of the radiated waves
     do i = 1, 3

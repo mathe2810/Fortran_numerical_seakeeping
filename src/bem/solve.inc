@@ -10,12 +10,12 @@
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
-Subroutine SOLVE( nb, nt, ak )
+Subroutine SOLVE( body, ak )
     Use modCom, only : pi, pi2
     Use modMathPack, only : ZSweep
-    Use modGeometry, only : xp, yp, vn
+    Use modGeometry, only : typLewisSection
     Implicit None
-    Integer, intent(in) :: nb, nt
+    Type(typLewisSection), intent(in) :: body
     Real(8), intent(in) :: ak
     !!... Dimensions
     Integer, parameter :: NEQ = 4
@@ -26,6 +26,8 @@ Subroutine SOLVE( nb, nt, ak )
     Complex(8), allocatable :: zs(:), zd(:)
     Real(8), allocatable    :: ss(:), dd(:)
     Complex(8) :: z0, zi
+
+    Associate( nb => body%nb, nt => body%nt, xp => body%xp, yp => body%yp, vn => body%vn )
 
     !!... Allocation (local arrays are deallocated automatically at the end)
     allocate( zsa(nt, nb), zsb(nt, NEQ), zaa(nb, nb), zbb(nb, NEQ) )
@@ -56,8 +58,8 @@ Subroutine SOLVE( nb, nt, ak )
 
     !!... Influence coefficients for each collocation point
     loopCollocation: do i = 1, nt
-        Call SDSUB( xp(i), yp(i), nb, ss, dd )
-        Call SDCAL( xp(i), yp(i), ak, nb, zs, zd )
+        Call SDSUB( body, xp(i), yp(i), ss, dd )
+        Call SDCAL( body, xp(i), yp(i), ak, zs, zd )
 
         do j = 1, nb
             zsa(i, j) = zsa(i, j) + dd(j) + zd(j)
@@ -99,5 +101,7 @@ Subroutine SOLVE( nb, nt, ak )
             zfi(m, i) = zbb(i, m)
         end do
     end do
+
+    End Associate
 
 End Subroutine

@@ -8,17 +8,19 @@
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
-Subroutine SDSUB( xpi, ypi, nb, ss, dd )
-    Use modGeometry, only : xq, yq
+Subroutine SDSUB( body, xpi, ypi, ss, dd )
+    Use modGeometry, only : typLewisSection
     Implicit None
+    Type(typLewisSection), intent(in) :: body
     Real(8), intent(in)  :: xpi, ypi
-    Integer, intent(in)  :: nb
-    Real(8), intent(out) :: ss(nb), dd(nb)
+    Real(8), intent(out) :: ss(body%nb), dd(body%nb)
     !!... Local variables
     Integer :: j, l
     Real(8) :: swa, dwa, dx, dy, d, cDel, sDel
     Real(8) :: xa, xb, ya, yb, sl, subA, subB, coef, absC
     Real(8) :: wa1, wa2, wa3
+
+    Associate( nb => body%nb, xq => body%xq, yq => body%yq )
 
     loopPanel: do j = 1, nb
         swa = 0.0d0
@@ -62,5 +64,7 @@ Subroutine SDSUB( xpi, ypi, nb, ss, dd )
         ss(j) = swa
         dd(j) = dwa
     end do loopPanel
+
+    End Associate
 
 End Subroutine

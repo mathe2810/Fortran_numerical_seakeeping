@@ -9,11 +9,12 @@
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
-Subroutine MOTION( ak, iPrint )
+Subroutine MOTION( body, ak, iPrint )
     Use modCom, only : pi
     Use modMathPack, only : ZSweep
-    Use modGeometry, only : cMas, c22, og, kzz, gm
+    Use modGeometry, only : typLewisSection
     Implicit None
+    Type(typLewisSection), intent(in) :: body
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
     !!... Local variables
@@ -22,6 +23,8 @@ Subroutine MOTION( ak, iPrint )
     Complex(8) :: zaa(3, 3), zbb(3), zMtnG(3)
 
     sml = 1.0d-14
+
+    Associate( cMas => body%cMas, c22 => body%c22, og => body%og, kzz => body%kzz, gm => body%gm )
 
     !!... Sway
     zaa(1, 1) = -ak * (cMas + zab(1, 1))
@@ -53,6 +56,8 @@ Subroutine MOTION( ak, iPrint )
     zMtnO(1) = zMtnG(1) + og * zMtnG(3)
     zMtnO(2) = zMtnG(2)
     zMtnO(3) = zMtnG(3)
+
+    End Associate
 
     !!... RAO : roll is divided by K (roll / (K zeta_a))
     do i = 1, 3

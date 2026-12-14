@@ -5,10 +5,10 @@
 !!              Reads the body and the wave number range, builds the body
 !!              once, then loops over the wave numbers.
 !! Author : Y. T. CHEN, 1990
-!! Modified by : M. LEON, 2026 (free form)
+!! Modified by : M. LEON, 2026 (free form, classes)
 !! ---------------------------------------------------------------------
 Program appBEM2D
-    Use modGeometry, only : OFFSET
+    Use modGeometry, only : typLewisSection
     Use modBEM, only : SOLVE, KOCHIN
     Use modHydro, only : FORCE, MOTION, TRCOEF, iRao, iDif, iRad
 !! ---------------------------------------------------------------------
@@ -21,6 +21,8 @@ Implicit None
     !!... Local variables
     Integer :: iPrint, nPrint, iK
     Real(8) :: dk, akb
+    !!... Body section
+    Type(typLewisSection) :: body
 
     iPrint = 1
     nPrint = 0
@@ -37,7 +39,7 @@ Implicit None
     read(5, *) nTPlus
     nt = nb + nTPlus
 
-    Call OFFSET( nb, nt, h0, sig1, sig2, ogd, kzzb, nPrint )
+    Call body%Init( nb, nt, h0, sig1, sig2, ogd, kzzb, nPrint )
 
     open(newunit = iRao, file = "MotionRAO.dat",      status = "replace")
     open(newunit = iDif, file = "DiffForce.dat",      status = "replace")
@@ -50,10 +52,10 @@ Implicit None
     dk  = (kEnd - kStart) / ( nK - 1.d0 )
     akb = kStart
     loopWaveNumber: do iK = 1, nK
-        Call SOLVE ( nb, nt, akb )
-        Call KOCHIN( nb, akb, nPrint )
-        Call FORCE ( nb, akb, iPrint )
-        Call MOTION( akb, iPrint )
+        Call SOLVE ( body, akb )
+        Call KOCHIN( body, akb, nPrint )
+        Call FORCE ( body, akb, iPrint )
+        Call MOTION( body, akb, iPrint )
         Call TRCOEF( akb, iPrint )
         akb = akb + dk
     end do loopWaveNumber
@@ -61,6 +63,8 @@ Implicit None
     close(iRao)
     close(iDif)
     close(iRad)
+
+    Call body%Destroy()
 
 600 format(//14X,48('*') &
         &   /19X,'2-D RADIATION AND DIFFRACTION PROBLEMS', &

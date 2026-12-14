@@ -1,14 +1,8 @@
 !! ---------------------------------------------------------------------
 !! File : modGeometry.F90
 !! Description: Body geometry and hydrostatics
-!!              (replaces COMMON /ELM/, /VN2/ and /MDT/)
-!!                xq, yq : nodes of the body contour (nb + 1)
-!!                xp, yp : collocation points (nb panels + extra points)
-!!              Arrays are allocated in OFFSET from nb and nt.
-!!                vn     : generalized normal vector (n_x, n_y, x n_y - y n_x)
-!!                cMas, c22, og, kzz, gm : mass, heave restoring
-!!                coefficient, OG, gyration radius, metacentric height
-!!              All lengths nondimensionalized by B/2, y downward.
+!!                typLewisSection : section of Lewis form, its panels,
+!!                                  normal vectors and hydrostatics
 !! Author : M. LEON, 2026
 !! ---------------------------------------------------------------------
 Module modGeometry
@@ -16,19 +10,15 @@ Module modGeometry
 Implicit None
 !! ---------------------------------------------------------------------
 
-    !!... Panels
-    Real(8), allocatable :: xp(:), yp(:), xq(:), yq(:)
-    Real(8), allocatable :: vn(:, :)
-
-    !!... Hydrostatics
-    Real(8) :: cMas, c22, og, kzz, gm
+!!... Class data: Lewis form section
+#include "lewisSection/lewisSection.typ"
 
 !! ---------------------------------------------------------------------
 Contains
 !! ---------------------------------------------------------------------
 
-!!... Lewis form section, panels, normal vectors and hydrostatics
-#include "offset.inc"
+!!... Class functions: Lewis form section
+#include "lewisSection/lewisSection.inc"
 
 !! ---------------------------------------------------------------------
 End Module

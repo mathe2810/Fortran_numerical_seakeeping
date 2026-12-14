@@ -10,12 +10,13 @@
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
-Subroutine FORCE( nb, ak, iPrint )
+Subroutine FORCE( body, ak, iPrint )
     Use modCom, only : pi
-    Use modGeometry, only : xq, yq, vn
+    Use modGeometry, only : typLewisSection
     Use modBEM, only : zfi, zha, zhb
     Implicit None
-    Integer, intent(in) :: nb, iPrint
+    Type(typLewisSection), intent(in) :: body
+    Integer, intent(in) :: iPrint
     Real(8), intent(in) :: ak
     !!... Local variables
     Integer    :: i, j, k
@@ -33,7 +34,8 @@ Subroutine FORCE( nb, ak, iPrint )
     end do
 
     !!... Pressure integration over the panels
-    loopPanel: do k = 1, nb
+    Associate( xq => body%xq, yq => body%yq, vn => body%vn )
+    loopPanel: do k = 1, body%nb
         dx = xq(k + 1) - xq(k)
         dy = yq(k + 1) - yq(k)
         d  = sqrt(dx * dx + dy * dy)
@@ -44,6 +46,7 @@ Subroutine FORCE( nb, ak, iPrint )
             zexf(i) = zexf(i) + zfi(4, k) * vn(i, k) * d
         end do
     end do loopPanel
+    End Associate
 
     !!... Added mass, damping, damping from energy, exciting force amplitude/phase
     do i = 1, 3
@@ -66,7 +69,7 @@ Subroutine FORCE( nb, ak, iPrint )
     end do
 
     if ( iPrint == 0 ) return
-    write(6, 600) nb, ak
+    write(6, 600) body%nb, ak
     do i = 1, 3
         c1  = b (i, i)
         c2  = be(i, i)

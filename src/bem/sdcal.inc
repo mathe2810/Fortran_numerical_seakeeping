@@ -11,20 +11,22 @@
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
-Subroutine SDCAL( xpi, ypi, ak, nb, zs, zd )
+Subroutine SDCAL( body, xpi, ypi, ak, zs, zd )
     Use modCom, only : pi
     Use modMathPack, only : EZE1Z
-    Use modGeometry, only : xq, yq
+    Use modGeometry, only : typLewisSection
     Implicit None
+    Type(typLewisSection), intent(in) :: body
     Real(8), intent(in)     :: xpi, ypi, ak
-    Integer, intent(in)     :: nb
-    Complex(8), intent(out) :: zs(nb), zd(nb)
+    Complex(8), intent(out) :: zs(body%nb), zd(body%nb)
     !!... Local variables
     Integer    :: j
     Real(8)    :: xx, yy, sgnX, xe, ye, ec, es
     Real(8)    :: rfl1, rft1, rfl2, rft2
     Real(8)    :: dx, dy, d, cDel, sDel, sub
     Complex(8) :: z0, zi, zeta, zfc1, zfs1, zfc2, zfs2, zSub
+
+    Associate( nb => body%nb, xq => body%xq, yq => body%yq )
 
     z0 = (0.0d0, 0.0d0)
     zi = (0.0d0, 1.0d0)
@@ -82,5 +84,7 @@ Subroutine SDCAL( xpi, ypi, ak, nb, zs, zd )
         zfc1 = zfc2
         zfs1 = zfs2
     end do loopPanel
+
+    End Associate
 
 End Subroutine
