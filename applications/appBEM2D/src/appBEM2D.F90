@@ -12,8 +12,6 @@ Program appBEM2D
 Implicit None
 !! ---------------------------------------------------------------------
     !!... Shared data
-    Real(8) :: pi, pi05, pi2
-    Common /PAI/ pi, pi05, pi2
     Integer :: iRao, iDif, iRad
     Common /FILEOUT/ iRao, iDif, iRad
     !!... Inputs
@@ -24,9 +22,6 @@ Implicit None
     Integer :: iPrint, nPrint, iK
     Real(8) :: dk, akb
 
-    pi   = 3.14159265358979d0
-    pi05 = pi * 0.5d0
-    pi2  = pi * 2.0d0
     iPrint = 1
     nPrint = 0
 

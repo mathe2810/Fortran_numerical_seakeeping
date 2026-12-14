@@ -10,12 +10,11 @@
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
 Subroutine MOTION( ak, iPrint )
+    Use modCom, only : pi
     Implicit None
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
     !!... Shared data
-    Real(8) :: pi, pi05, pi2
-    Common /PAI/ pi, pi05, pi2
     Integer :: iRao, iDif, iRad
     Common /FILEOUT/ iRao, iDif, iRad
     Real(8) :: cMas, c22, og, kzz, gm

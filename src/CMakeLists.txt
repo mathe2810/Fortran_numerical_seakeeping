@@ -2,6 +2,9 @@ SET(ITEM_PREFIX "LIB")
 SET(ITEM_NAME   "bem2d")
 
 set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
+    ##... Common constants
+    com/modCom.F90
+
     ##... Linear solver & special functions
     mathPack/zsweep.F90
     mathPack/eze1z.F90

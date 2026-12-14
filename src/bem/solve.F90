@@ -11,6 +11,7 @@
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
 Subroutine SOLVE( nb, nt, ak )
+    Use modCom, only : pi, pi2
     Implicit None
     Integer, intent(in) :: nb, nt
     Real(8), intent(in) :: ak
@@ -18,8 +19,6 @@ Subroutine SOLVE( nb, nt, ak )
     Integer, parameter :: MX = 105, NP = 100, NQ = 101, NEQ = 4
     Real(8), parameter :: SML = 1.0d-14
     !!... Shared data
-    Real(8) :: pi, pi05, pi2
-    Common /PAI/ pi, pi05, pi2
     Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
     Common /ELM/ xp, yp, xq, yq
     Real(8) :: vn(3, NP)

@@ -10,14 +10,13 @@
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
 Subroutine OFFSET( nb, nt, h0, sig1, sig2, ogd, kzzb, iPrint )
+    Use modCom, only : pi, pi05
     Implicit None
     Integer, intent(in) :: nb, nt, iPrint
     Real(8), intent(in) :: h0, sig1, sig2, ogd, kzzb
     !!... Dimensions
     Integer, parameter :: MX = 105, NP = 100, NQ = 101
     !!... Shared data
-    Real(8) :: pi, pi05, pi2
-    Common /PAI/ pi, pi05, pi2
     Real(8) :: cMas, c22, og, kzz, gm
     Common /MDT/ cMas, c22, og, kzz, gm
     Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)

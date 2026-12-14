@@ -12,13 +12,12 @@
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
 Subroutine SDCAL( xpi, ypi, ak, nb, zs, zd )
+    Use modCom, only : pi
     Implicit None
     Real(8), intent(in)     :: xpi, ypi, ak
     Integer, intent(in)     :: nb
     Complex(8), intent(out) :: zs(nb), zd(nb)
     !!... Shared data
-    Real(8) :: pi, pi05, pi2
-    Common /PAI/ pi, pi05, pi2
     Integer, parameter :: MX = 105, NQ = 101
     Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
     Common /ELM/ xp, yp, xq, yq

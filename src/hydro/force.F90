@@ -11,14 +11,13 @@
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
 Subroutine FORCE( nb, ak, iPrint )
+    Use modCom, only : pi
     Implicit None
     Integer, intent(in) :: nb, iPrint
     Real(8), intent(in) :: ak
     !!... Dimensions
     Integer, parameter :: MX = 105, NP = 100, NQ = 101
     !!... Shared data
-    Real(8) :: pi, pi05, pi2
-    Common /PAI/ pi, pi05, pi2
     Integer :: iRao, iDif, iRad
     Common /FILEOUT/ iRao, iDif, iRad
     Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
