@@ -1,11 +1,9 @@
 !! ---------------------------------------------------------------------
 !! File : modBEM.F90
 !! Description: Boundary element method for the 2-D radiation and
-!!              diffraction problems (replaces COMMON /FAI/ and /KCH/)
-!!                zfi(m, j)  : potential of problem m on panel j
-!!                             m = 1, 2, 3 radiation (sway, heave, roll)
-!!                             m = 4 scattering (incident + diffraction)
-!!                zha, zhb   : Kochin functions H+ and H-
+!!              diffraction problems
+!!                SDSUB, SDCAL : panel integrals of the Green function
+!!                typBEM2D     : solver (potentials, Kochin functions)
 !! Author : M. LEON, 2026
 !! ---------------------------------------------------------------------
 Module modBEM
@@ -13,11 +11,8 @@ Module modBEM
 Implicit None
 !! ---------------------------------------------------------------------
 
-    !!... Potentials on the panels
-    Complex(8), allocatable :: zfi(:, :)     !! allocated in SOLVE (4, nb)
-
-    !!... Kochin functions
-    Complex(8) :: zha(4), zhb(4)
+!!... Class data: BEM solver
+#include "bem2d/bem2d.typ"
 
 !! ---------------------------------------------------------------------
 Contains
@@ -29,11 +24,14 @@ Contains
 !!... Free-surface wave part of the Green function
 #include "sdcal.inc"
 
+!!... Class functions: BEM solver
+#include "bem2d/bem2d.inc"
+
 !!... Assembly and solution of the boundary integral equation
-#include "solve.inc"
+#include "bem2d/solve.inc"
 
 !!... Kochin functions (far field)
-#include "kochin.inc"
+#include "bem2d/kochin.inc"
 
 !! ---------------------------------------------------------------------
 End Module

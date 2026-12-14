@@ -8,13 +8,14 @@
 !!              NT >= NB rows (extra points on the waterline against
 !!              irregular frequencies) -> least squares (normal equations).
 !! Author : Y. T. CHEN, 1990
-!! Modified by : M. LEON, 2026 (free form)
+!! Modified by : M. LEON, 2026 (free form, method of typBEM2D)
 !! ---------------------------------------------------------------------
-Subroutine SOLVE( body, ak )
+Subroutine Solve_typBEM2D( this, body, ak )
     Use modCom, only : pi, pi2
     Use modMathPack, only : ZSweep
     Use modGeometry, only : typLewisSection
     Implicit None
+    Class(typBEM2D), intent(inout)    :: this
     Type(typLewisSection), intent(in) :: body
     Real(8), intent(in) :: ak
     !!... Dimensions
@@ -27,12 +28,13 @@ Subroutine SOLVE( body, ak )
     Real(8), allocatable    :: ss(:), dd(:)
     Complex(8) :: z0, zi
 
-    Associate( nb => body%nb, nt => body%nt, xp => body%xp, yp => body%yp, vn => body%vn )
+    Associate( nb => body%nb, nt => body%nt, xp => body%xp, yp => body%yp, vn => body%vn, &
+        &      zfi => this%zfi )
 
-    !!... Allocation (local arrays are deallocated automatically at the end)
+    !!... Allocation (local arrays are deallocated automatically at the end,
+    !!    zfi is allocated in Init)
     allocate( zsa(nt, nb), zsb(nt, NEQ), zaa(nb, nb), zbb(nb, NEQ) )
     allocate( zs(nb), zd(nb), ss(nb), dd(nb) )
-    if ( .not. allocated(zfi) ) allocate( zfi(NEQ, nb) )
 
     z0 = (0.0d0, 0.0d0)
     zi = (0.0d0, 1.0d0)

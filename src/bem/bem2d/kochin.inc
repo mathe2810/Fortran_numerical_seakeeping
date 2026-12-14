@@ -6,12 +6,13 @@
 !!              Also prints an accuracy check (diffraction computed
 !!              directly vs reconstructed from the radiation phases).
 !! Author : Y. T. CHEN, 1990
-!! Modified by : M. LEON, 2026 (free form)
+!! Modified by : M. LEON, 2026 (free form, method of typBEM2D)
 !! ---------------------------------------------------------------------
-Subroutine KOCHIN( body, ak, iPrint )
+Subroutine Kochin_typBEM2D( this, body, ak, iPrint )
     Use modCom, only : pi
     Use modGeometry, only : typLewisSection
     Implicit None
+    Class(typBEM2D), intent(inout)    :: this
     Type(typLewisSection), intent(in) :: body
     Integer, intent(in) :: iPrint
     Real(8), intent(in) :: ak
@@ -21,7 +22,8 @@ Subroutine KOCHIN( body, ak, iPrint )
     Complex(8) :: z0, zi, zeta, zeOld, zeNew, zSub
     Complex(8) :: zffa, zfga, zffb, zfgb, zSym, zAnt, zhra, zhrb
 
-    Associate( nb => body%nb, xq => body%xq, yq => body%yq, vn => body%vn )
+    Associate( nb => body%nb, xq => body%xq, yq => body%yq, vn => body%vn, &
+        &      zfi => this%zfi, zha => this%zha, zhb => this%zhb )
 
     z0 = (0.0d0, 0.0d0)
     zi = (0.0d0, 1.0d0)
@@ -59,8 +61,6 @@ Subroutine KOCHIN( body, ak, iPrint )
         zhb(4) = zhb(4) - zfi(4, j) * zfgb
     end do loopPanel
 
-    End Associate
-
     !!... Amplitude ratio and phase of the radiated waves
     do i = 1, 3
         aBar(i) = ak * abs(zha(i))
@@ -82,5 +82,7 @@ Subroutine KOCHIN( body, ak, iPrint )
 610 format(/27X,'DIRECT CALCULATION',7X,'COMPUTED FROM RADIATION', &
         &   /5X,'DIFFRACTION (+) ',2E13.4,2X,2E13.4, &
         &   /5X,'DIFFRACTION (-) ',2E13.4,2X,2E13.4)
+
+    End Associate
 
 End Subroutine

@@ -9,7 +9,7 @@
 !! ---------------------------------------------------------------------
 Program appBEM2D
     Use modGeometry, only : typLewisSection
-    Use modBEM, only : SOLVE, KOCHIN
+    Use modBEM, only : typBEM2D
     Use modHydro, only : FORCE, MOTION, TRCOEF, iRao, iDif, iRad
 !! ---------------------------------------------------------------------
 Implicit None
@@ -23,6 +23,8 @@ Implicit None
     Real(8) :: dk, akb
     !!... Body section
     Type(typLewisSection) :: body
+    !!... BEM solver
+    Type(typBEM2D) :: bem
 
     iPrint = 1
     nPrint = 0
@@ -40,6 +42,7 @@ Implicit None
     nt = nb + nTPlus
 
     Call body%Init( nb, nt, h0, sig1, sig2, ogd, kzzb, nPrint )
+    Call bem%Init( body )
 
     open(newunit = iRao, file = "MotionRAO.dat",      status = "replace")
     open(newunit = iDif, file = "DiffForce.dat",      status = "replace")
@@ -52,11 +55,11 @@ Implicit None
     dk  = (kEnd - kStart) / ( nK - 1.d0 )
     akb = kStart
     loopWaveNumber: do iK = 1, nK
-        Call SOLVE ( body, akb )
-        Call KOCHIN( body, akb, nPrint )
-        Call FORCE ( body, akb, iPrint )
+        Call bem%Solve ( body, akb )
+        Call bem%Kochin( body, akb, nPrint )
+        Call FORCE ( body, bem, akb, iPrint )
         Call MOTION( body, akb, iPrint )
-        Call TRCOEF( akb, iPrint )
+        Call TRCOEF( bem, akb, iPrint )
         akb = akb + dk
     end do loopWaveNumber
 
@@ -64,6 +67,7 @@ Implicit None
     close(iDif)
     close(iRad)
 
+    Call bem%Destroy()
     Call body%Destroy()
 
 600 format(//14X,48('*') &

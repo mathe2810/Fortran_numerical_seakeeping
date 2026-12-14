@@ -10,12 +10,13 @@
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
-Subroutine FORCE( body, ak, iPrint )
+Subroutine FORCE( body, bem, ak, iPrint )
     Use modCom, only : pi
     Use modGeometry, only : typLewisSection
-    Use modBEM, only : zfi, zha, zhb
+    Use modBEM, only : typBEM2D
     Implicit None
     Type(typLewisSection), intent(in) :: body
+    Type(typBEM2D), intent(in)        :: bem
     Integer, intent(in) :: iPrint
     Real(8), intent(in) :: ak
     !!... Local variables
@@ -23,6 +24,9 @@ Subroutine FORCE( body, ak, iPrint )
     Real(8)    :: a(3, 3), b(3, 3), be(3, 3), eAmp(3), ePha(3)
     Real(8)    :: dx, dy, d, c1, c2, chk
     Complex(8) :: z0, zi
+
+    Associate( xq => body%xq, yq => body%yq, vn => body%vn, &
+        &      zfi => bem%zfi, zha => bem%zha, zhb => bem%zhb )
 
     z0 = (0.0d0, 0.0d0)
     zi = (0.0d0, 1.0d0)
@@ -34,7 +38,6 @@ Subroutine FORCE( body, ak, iPrint )
     end do
 
     !!... Pressure integration over the panels
-    Associate( xq => body%xq, yq => body%yq, vn => body%vn )
     loopPanel: do k = 1, body%nb
         dx = xq(k + 1) - xq(k)
         dy = yq(k + 1) - yq(k)
@@ -46,7 +49,6 @@ Subroutine FORCE( body, ak, iPrint )
             zexf(i) = zexf(i) + zfi(4, k) * vn(i, k) * d
         end do
     end do loopPanel
-    End Associate
 
     !!... Added mass, damping, damping from energy, exciting force amplitude/phase
     do i = 1, 3
@@ -99,5 +101,7 @@ Subroutine FORCE( body, ak, iPrint )
         &   2(7X,'REAL',9X,'IMAG',4X),7X,'AMP',5X,'PHASE(DEG)')
 640 format(8X,I2,2E13.4,2X,2E13.4,3X,E11.4,2X,F9.3)
 650 format(99(1pe15.6))
+
+    End Associate
 
 End Subroutine

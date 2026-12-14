@@ -7,9 +7,10 @@
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
-Subroutine TRCOEF( ak, iPrint )
-    Use modBEM, only : zha, zhb
+Subroutine TRCOEF( bem, ak, iPrint )
+    Use modBEM, only : typBEM2D
     Implicit None
+    Type(typBEM2D), intent(in) :: bem
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
     !!... Local variables
@@ -18,6 +19,8 @@ Subroutine TRCOEF( ak, iPrint )
     Complex(8) :: zi, ztDif, zrDif, ztFre, zrFre
 
     zi = (0.0d0, 1.0d0)
+
+    Associate( zha => bem%zha, zhb => bem%zhb )
 
     !!... Fixed body
     ztDif = 1.0d0 + zi * zhb(4)
@@ -43,5 +46,7 @@ Subroutine TRCOEF( ak, iPrint )
         &  'B/2=',F8.4,' ) *******',/29X,'CT',12X,'CR',8X,'CT**2+CR**2', &
         &   /10X,'DIFFRACTION',2X,E11.4,3X,E11.4,3X,E12.5, &
         &   /10X,'MOTION FREE',2X,E11.4,3X,E11.4,3X,E12.5)
+
+    End Associate
 
 End Subroutine
