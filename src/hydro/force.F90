@@ -12,7 +12,7 @@
 !! ---------------------------------------------------------------------
 Subroutine FORCE( nb, ak, iPrint )
     Use modCom, only : pi
-    Use modGeometry, only : NP, xq, yq, vn
+    Use modGeometry, only : xq, yq, vn
     Use modBEM, only : zfi, zha, zhb
     Implicit None
     Integer, intent(in) :: nb, iPrint

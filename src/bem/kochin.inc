@@ -10,7 +10,7 @@
 !! ---------------------------------------------------------------------
 Subroutine KOCHIN( nb, ak, iPrint )
     Use modCom, only : pi
-    Use modGeometry, only : NP, xq, yq, vn
+    Use modGeometry, only : xq, yq, vn
     Implicit None
     Integer, intent(in) :: nb, iPrint
     Real(8), intent(in) :: ak
