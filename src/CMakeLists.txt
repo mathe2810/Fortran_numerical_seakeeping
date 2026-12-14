@@ -9,7 +9,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     mathPack/modMathPack.F90
 
     ##... Body geometry (Lewis form) & hydrostatics
-    geometry/offset.F90
+    geometry/modGeometry.F90
 
     ##... Boundary integral equation
     bem/sdsub.F90

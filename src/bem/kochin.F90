@@ -10,16 +10,11 @@
 !! ---------------------------------------------------------------------
 Subroutine KOCHIN( nb, ak, iPrint )
     Use modCom, only : pi
+    Use modGeometry, only : NP, xq, yq, vn
     Implicit None
     Integer, intent(in) :: nb, iPrint
     Real(8), intent(in) :: ak
-    !!... Dimensions
-    Integer, parameter :: MX = 105, NP = 100, NQ = 101
     !!... Shared data
-    Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
-    Common /ELM/ xp, yp, xq, yq
-    Real(8) :: vn(3, NP)
-    Common /VN2/ vn
     Complex(8) :: zfi(4, NP)
     Common /FAI/ zfi
     Complex(8) :: zha(4), zhb(4)

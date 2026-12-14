@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : offset.F90
+!! File : offset.inc
 !! Description: Builds the body section (Lewis form, two half sections
 !!              with their own area coefficient), the panels, the
 !!              generalized normal vector (n_x, n_y, x n_y - y n_x),
@@ -14,15 +14,6 @@ Subroutine OFFSET( nb, nt, h0, sig1, sig2, ogd, kzzb, iPrint )
     Implicit None
     Integer, intent(in) :: nb, nt, iPrint
     Real(8), intent(in) :: h0, sig1, sig2, ogd, kzzb
-    !!... Dimensions
-    Integer, parameter :: MX = 105, NP = 100, NQ = 101
-    !!... Shared data
-    Real(8) :: cMas, c22, og, kzz, gm
-    Common /MDT/ cMas, c22, og, kzz, gm
-    Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
-    Common /ELM/ xp, yp, xq, yq
-    Real(8) :: vn(3, NP)
-    Common /VN2/ vn
     !!... Local variables
     Integer :: i, j, ii, iad, iOff
     Real(8) :: dth, sigma, rSub, amd, a1, a3, amb, th

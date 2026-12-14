@@ -9,14 +9,11 @@
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
 Subroutine SDSUB( xpi, ypi, nb, ss, dd )
+    Use modGeometry, only : xq, yq
     Implicit None
     Real(8), intent(in)  :: xpi, ypi
     Integer, intent(in)  :: nb
     Real(8), intent(out) :: ss(nb), dd(nb)
-    !!... Panel geometry (shared with OFFSET)
-    Integer, parameter :: MX = 105, NQ = 101
-    Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
-    Common /ELM/ xp, yp, xq, yq
     !!... Local variables
     Integer :: j, l
     Real(8) :: swa, dwa, dx, dy, d, cDel, sDel

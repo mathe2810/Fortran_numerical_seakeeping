@@ -14,14 +14,11 @@
 Subroutine SDCAL( xpi, ypi, ak, nb, zs, zd )
     Use modCom, only : pi
     Use modMathPack, only : EZE1Z
+    Use modGeometry, only : xq, yq
     Implicit None
     Real(8), intent(in)     :: xpi, ypi, ak
     Integer, intent(in)     :: nb
     Complex(8), intent(out) :: zs(nb), zd(nb)
-    !!... Shared data
-    Integer, parameter :: MX = 105, NQ = 101
-    Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
-    Common /ELM/ xp, yp, xq, yq
     !!... Local variables
     Integer    :: j
     Real(8)    :: xx, yy, sgnX, xe, ye, ec, es

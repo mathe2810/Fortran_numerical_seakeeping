@@ -13,17 +13,14 @@
 Subroutine SOLVE( nb, nt, ak )
     Use modCom, only : pi, pi2
     Use modMathPack, only : ZSweep
+    Use modGeometry, only : MX, NP, xp, yp, vn
     Implicit None
     Integer, intent(in) :: nb, nt
     Real(8), intent(in) :: ak
     !!... Dimensions
-    Integer, parameter :: MX = 105, NP = 100, NQ = 101, NEQ = 4
+    Integer, parameter :: NEQ = 4
     Real(8), parameter :: SML = 1.0d-14
     !!... Shared data
-    Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
-    Common /ELM/ xp, yp, xq, yq
-    Real(8) :: vn(3, NP)
-    Common /VN2/ vn
     Complex(8) :: zfi(4, NP)
     Common /FAI/ zfi
     !!... Local variables

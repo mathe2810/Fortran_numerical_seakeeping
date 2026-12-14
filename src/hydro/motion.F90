@@ -12,14 +12,13 @@
 Subroutine MOTION( ak, iPrint )
     Use modCom, only : pi
     Use modMathPack, only : ZSweep
+    Use modGeometry, only : cMas, c22, og, kzz, gm
     Implicit None
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
     !!... Shared data
     Integer :: iRao, iDif, iRad
     Common /FILEOUT/ iRao, iDif, iRad
-    Real(8) :: cMas, c22, og, kzz, gm
-    Common /MDT/ cMas, c22, og, kzz, gm
     Complex(8) :: zab(3, 3), zexf(3)
     Common /FCE/ zab, zexf
     Complex(8) :: zMtnO(3)
