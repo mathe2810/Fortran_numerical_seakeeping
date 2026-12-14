@@ -4,6 +4,7 @@
 !!              (replaces COMMON /ELM/, /VN2/ and /MDT/)
 !!                xq, yq : nodes of the body contour (nb + 1)
 !!                xp, yp : collocation points (nb panels + extra points)
+!!              Arrays are allocated in OFFSET from nb and nt.
 !!                vn     : generalized normal vector (n_x, n_y, x n_y - y n_x)
 !!                cMas, c22, og, kzz, gm : mass, heave restoring
 !!                coefficient, OG, gyration radius, metacentric height
@@ -15,12 +16,9 @@ Module modGeometry
 Implicit None
 !! ---------------------------------------------------------------------
 
-    !!... Maximum dimensions (nb <= NP, nt <= MX)
-    Integer, parameter :: MX = 105, NP = 100, NQ = 101
-
     !!... Panels
-    Real(8) :: xp(MX), yp(MX), xq(NQ), yq(NQ)
-    Real(8) :: vn(3, NP)
+    Real(8), allocatable :: xp(:), yp(:), xq(:), yq(:)
+    Real(8), allocatable :: vn(:, :)
 
     !!... Hydrostatics
     Real(8) :: cMas, c22, og, kzz, gm

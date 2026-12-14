@@ -19,6 +19,13 @@ Subroutine OFFSET( nb, nt, h0, sig1, sig2, ogd, kzzb, iPrint )
     Real(8) :: dth, sigma, rSub, amd, a1, a3, amb, th
     Real(8) :: dx, dy, d, ds, s1, s2, s3, sumMoment, obm
 
+    !!... Allocation (xp, yp also hold the extra points ; at least nb + 1 for the print)
+    if ( allocated(xq) ) deallocate(xq, yq, xp, yp, vn)
+    allocate( xq(nb + 1), yq(nb + 1), vn(3, nb) )
+    allocate( xp(max(nt, nb + 1)), yp(max(nt, nb + 1)) )
+    xp = 0.0d0
+    yp = 0.0d0
+
     open(newunit = iOff, file = "Offset.dat", status = "replace")
 
     iad = nt - nb

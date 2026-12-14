@@ -13,7 +13,7 @@
 Subroutine SOLVE( nb, nt, ak )
     Use modCom, only : pi, pi2
     Use modMathPack, only : ZSweep
-    Use modGeometry, only : MX, NP, xp, yp, vn
+    Use modGeometry, only : xp, yp, vn
     Implicit None
     Integer, intent(in) :: nb, nt
     Real(8), intent(in) :: ak
@@ -22,9 +22,15 @@ Subroutine SOLVE( nb, nt, ak )
     Real(8), parameter :: SML = 1.0d-14
     !!... Local variables
     Integer    :: i, j, k, m
-    Complex(8) :: zsa(MX, NP), zsb(MX, NEQ), zaa(NP, NP), zbb(NP, NEQ)
-    Complex(8) :: zs(NP), zd(NP), z0, zi
-    Real(8)    :: ss(NP), dd(NP)
+    Complex(8), allocatable :: zsa(:, :), zsb(:, :), zaa(:, :), zbb(:, :)
+    Complex(8), allocatable :: zs(:), zd(:)
+    Real(8), allocatable    :: ss(:), dd(:)
+    Complex(8) :: z0, zi
+
+    !!... Allocation (local arrays are deallocated automatically at the end)
+    allocate( zsa(nt, nb), zsb(nt, NEQ), zaa(nb, nb), zbb(nb, NEQ) )
+    allocate( zs(nb), zd(nb), ss(nb), dd(nb) )
+    if ( .not. allocated(zfi) ) allocate( zfi(NEQ, nb) )
 
     z0 = (0.0d0, 0.0d0)
     zi = (0.0d0, 1.0d0)
@@ -82,7 +88,7 @@ Subroutine SOLVE( nb, nt, ak )
         end do
     end do
 
-    Call ZSWEEP( NP, nb, zaa, zbb, NEQ, SML )
+    Call ZSWEEP( nb, nb, zaa, zbb, NEQ, SML )
     if ( abs(zaa(1, 1)) < SML ) write(6, 600)
 600 format(//10X,'*** ERROR: ZSWEEP IN SUBROUTINE (SOLVE)', &
         &    ' WAS ABNORMALLY DONE.',/23X,'PLEASE CHECK!'///)
