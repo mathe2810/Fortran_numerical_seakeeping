@@ -2,8 +2,8 @@
 !! File : appBEM2D.F90
 !! Description: Main program for 2-D radiation and diffraction problems
 !!              of a general-shaped 2-D body by integral-equation method.
-!!              Reads the body and the wave number range, builds the body
-!!              once, then loops over the wave numbers.
+!!              Reads the inputs in a namelist file (input.nml by default),
+!!              builds the body once, then loops over the wave numbers.
 !! Author : Y. T. CHEN, 1990
 !! Modified by : M. LEON, 2026 (free form, classes)
 !! ---------------------------------------------------------------------
@@ -14,12 +14,16 @@ Program appBEM2D
 !! ---------------------------------------------------------------------
 Implicit None
 !! ---------------------------------------------------------------------
-    !!... Inputs
-    Integer :: nb, nt, nTPlus, nK
+    !!... Inputs (namelist file)
+    Integer :: nb, nTPlus, nK, nPrint
     Real(8) :: h0, sig1, sig2, ogd, kzzb
     Real(8) :: kStart, kEnd
+    Namelist /section/ nb, h0, sig1, sig2, ogd, kzzb, nTPlus
+    Namelist /waves/   kStart, kEnd, nK
+    Namelist /output/  nPrint
     !!... Local variables
-    Integer :: iPrint, nPrint, iK
+    Character(len = 256) :: inputFile
+    Integer :: iInp, ios, iPrint, iK, nt
     Real(8) :: dk, akb
     !!... Body section
     Type(typLewisSection) :: body
@@ -28,19 +32,37 @@ Implicit None
     !!... Seakeeping results
     Type(typSeakeeping) :: sea
 
-    iPrint = 1
+    !!... Default values
+    ogd    = 0.05d0      !! OG/D
+    kzzb   = 0.35d0      !! kzz/(B/2)
+    nTPlus = 0
     nPrint = 0
+    iPrint = 1
+
+    !!... Input file : first argument of the command line, input.nml by default
+    inputFile = "input.nml"
+    if ( command_argument_count() >= 1 ) Call get_command_argument(1, inputFile)
+    write(6, *) "Input file : ", trim(inputFile)
+
+    open(newunit = iInp, file = trim(inputFile), status = "old", action = "read", iostat = ios)
+    if ( ios /= 0 ) stop "Cannot open the input file"
+    read(iInp, nml = section, iostat = ios)
+    if ( ios /= 0 ) stop "Error in namelist &section"
+    read(iInp, nml = waves, iostat = ios)
+    if ( ios /= 0 ) stop "Error in namelist &waves"
+    read(iInp, nml = output, iostat = ios)
+    if ( ios /= 0 ) stop "Error in namelist &output"
+    close(iInp)
+
+    !!... Checks
+    if ( nb < 2 .or. mod(nb, 2) /= 0 ) stop "nb must be even and >= 2"
+    if ( nTPlus < 0 ) stop "nTPlus must be >= 0"
+    if ( nK < 1 ) stop "nK must be >= 1"
 
     !!... Body : number of panels, B/2D, area coefficients right/left
-    write(6, *) "INPUT NB,H0,SIG1,SIG2: "
-    read(5, *) nb, h0, sig1, sig2
     write(6, 600) nb, h0, sig1, sig2
-    ogd  = 0.05d0      !! OG/D
-    kzzb = 0.35d0      !! kzz/(B/2)
 
     !!... Extra points on the waterline (irregular frequencies)
-    write(*, *) "NT plus value:"
-    read(5, *) nTPlus
     nt = nb + nTPlus
 
     Call body%Init( nb, nt, h0, sig1, sig2, ogd, kzzb, nPrint )
@@ -49,10 +71,8 @@ Implicit None
     Call sea%Init()
 
     !!... Wave number range K*B/2
-    write(6, *) "KB Start, KB End, nK: "
-    read(5, *) kStart, kEnd, nK
-
-    dk  = (kEnd - kStart) / ( nK - 1.d0 )
+    dk = 0.0d0
+    if ( nK > 1 ) dk = (kEnd - kStart) / ( nK - 1.d0 )
     akb = kStart
     loopWaveNumber: do iK = 1, nK
         Call bem%Solve ( body, akb )
