@@ -16,7 +16,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     bem/kochin.F90
 
     ##... Hydrodynamic forces & motions
-    hydro/force.for
+    hydro/force.F90
     hydro/motion.for
     hydro/trcoef.for
 )
