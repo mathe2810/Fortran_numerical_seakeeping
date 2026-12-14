@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : motion.F90
+!! File : motion.inc
 !! Description: Equation of motion in the frequency domain (sway, heave,
 !!              roll about G) :
 !!                [ -w^2 (M + a) - i w b + C ] xi = F_exc
@@ -16,13 +16,6 @@ Subroutine MOTION( ak, iPrint )
     Implicit None
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
-    !!... Shared data
-    Integer :: iRao, iDif, iRad
-    Common /FILEOUT/ iRao, iDif, iRad
-    Complex(8) :: zab(3, 3), zexf(3)
-    Common /FCE/ zab, zexf
-    Complex(8) :: zMtnO(3)
-    Common /MTN/ zMtnO
     !!... Local variables
     Integer    :: i
     Real(8)    :: sml, ampG(3), phaG(3)

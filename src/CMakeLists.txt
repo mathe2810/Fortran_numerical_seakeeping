@@ -15,9 +15,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     bem/modBEM.F90
 
     ##... Hydrodynamic forces & motions
-    hydro/force.F90
-    hydro/motion.F90
-    hydro/trcoef.F90
+    hydro/modHydro.F90
 )
 
 ##... Compile

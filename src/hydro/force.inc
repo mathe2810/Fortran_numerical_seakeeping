@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : force.F90
+!! File : force.inc
 !! Description: Hydrodynamic forces from the pressure integration on the
 !!              body surface :
 !!                zab(i,j) = - int phi_j n_i ds  ->  A = Re (added mass)
@@ -17,11 +17,6 @@ Subroutine FORCE( nb, ak, iPrint )
     Implicit None
     Integer, intent(in) :: nb, iPrint
     Real(8), intent(in) :: ak
-    !!... Shared data
-    Integer :: iRao, iDif, iRad
-    Common /FILEOUT/ iRao, iDif, iRad
-    Complex(8) :: zab(3, 3), zexf(3)
-    Common /FCE/ zab, zexf
     !!... Local variables
     Integer    :: i, j, k
     Real(8)    :: a(3, 3), b(3, 3), be(3, 3), eAmp(3), ePha(3)

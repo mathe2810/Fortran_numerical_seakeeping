@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : trcoef.F90
+!! File : trcoef.inc
 !! Description: Transmission (CT) and reflection (CR) coefficients of
 !!              the incident wave, for the fixed body (diffraction only)
 !!              and for the freely floating body (diffraction + radiated
@@ -12,9 +12,6 @@ Subroutine TRCOEF( ak, iPrint )
     Implicit None
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
-    !!... Shared data
-    Complex(8) :: zMtn(3)
-    Common /MTN/ zMtn
     !!... Local variables
     Integer    :: i
     Real(8)    :: tt, rr, cDif, ct, cr, cFre
@@ -33,8 +30,8 @@ Subroutine TRCOEF( ak, iPrint )
     ztFre = ztDif
     zrFre = zrDif
     do i = 1, 3
-        ztFre = ztFre - zi * ak * zMtn(i) * zhb(i)
-        zrFre = zrFre - zi * ak * zMtn(i) * zha(i)
+        ztFre = ztFre - zi * ak * zMtnO(i) * zhb(i)
+        zrFre = zrFre - zi * ak * zMtnO(i) * zha(i)
     end do
     ct   = abs(ztFre)
     cr   = abs(zrFre)

@@ -10,12 +10,10 @@
 Program appBEM2D
     Use modGeometry, only : OFFSET
     Use modBEM, only : SOLVE, KOCHIN
+    Use modHydro, only : FORCE, MOTION, TRCOEF, iRao, iDif, iRad
 !! ---------------------------------------------------------------------
 Implicit None
 !! ---------------------------------------------------------------------
-    !!... Shared data
-    Integer :: iRao, iDif, iRad
-    Common /FILEOUT/ iRao, iDif, iRad
     !!... Inputs
     Integer :: nb, nt, nTPlus, nK
     Real(8) :: h0, sig1, sig2, ogd, kzzb
