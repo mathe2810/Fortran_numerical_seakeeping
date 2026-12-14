@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : sdcal.F90
+!! File : sdcal.inc
 !! Description: Free-surface (wave) part of the Green function,
 !!              integrated over each panel for one collocation point.
 !!                2 pi G = ln r - ln r1 - 2 GF(Z),  Z = K(y+eta) + iK|x-xi|

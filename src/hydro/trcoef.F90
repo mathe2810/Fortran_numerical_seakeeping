@@ -8,12 +8,11 @@
 !! Modified by : M. LEON, 2026 (free form)
 !! ---------------------------------------------------------------------
 Subroutine TRCOEF( ak, iPrint )
+    Use modBEM, only : zha, zhb
     Implicit None
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
     !!... Shared data
-    Complex(8) :: zha(4), zhb(4)
-    Common /KCH/ zha, zhb
     Complex(8) :: zMtn(3)
     Common /MTN/ zMtn
     !!... Local variables

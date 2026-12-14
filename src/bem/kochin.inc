@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : kochin.F90
+!! File : kochin.inc
 !! Description: Kochin functions H+ (zha) and H- (zhb) : complex amplitude
 !!              of the waves radiated/diffracted towards x -> +inf / -inf.
 !!                H(+/-) = int ( dphi/dn - phi d/dn ) exp(-K y +/- i K x) ds
@@ -14,11 +14,6 @@ Subroutine KOCHIN( nb, ak, iPrint )
     Implicit None
     Integer, intent(in) :: nb, iPrint
     Real(8), intent(in) :: ak
-    !!... Shared data
-    Complex(8) :: zfi(4, NP)
-    Common /FAI/ zfi
-    Complex(8) :: zha(4), zhb(4)
-    Common /KCH/ zha, zhb
     !!... Local variables
     Integer    :: i, j, m
     Real(8)    :: aBar(3), eps(3), dx, dy, d, cDel, sDel, rtd

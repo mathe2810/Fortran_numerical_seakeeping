@@ -13,16 +13,13 @@
 Subroutine FORCE( nb, ak, iPrint )
     Use modCom, only : pi
     Use modGeometry, only : NP, xq, yq, vn
+    Use modBEM, only : zfi, zha, zhb
     Implicit None
     Integer, intent(in) :: nb, iPrint
     Real(8), intent(in) :: ak
     !!... Shared data
     Integer :: iRao, iDif, iRad
     Common /FILEOUT/ iRao, iDif, iRad
-    Complex(8) :: zfi(4, NP)
-    Common /FAI/ zfi
-    Complex(8) :: zha(4), zhb(4)
-    Common /KCH/ zha, zhb
     Complex(8) :: zab(3, 3), zexf(3)
     Common /FCE/ zab, zexf
     !!... Local variables

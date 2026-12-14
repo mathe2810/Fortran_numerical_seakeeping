@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : sdsub.F90
+!! File : sdsub.inc
 !! Description: Rankine part of the Green function (source + image source
 !!              mirrored about the free surface), integrated analytically
 !!              over each panel for one collocation point (xpi, ypi).

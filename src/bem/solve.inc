@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : solve.F90
+!! File : solve.inc
 !! Description: Assembles and solves the discretized boundary integral
 !!              equation for the 4 problems at once :
 !!                ( C delta_ij + D_ij ) phi_j = S_ij (dphi/dn)_j
@@ -20,9 +20,6 @@ Subroutine SOLVE( nb, nt, ak )
     !!... Dimensions
     Integer, parameter :: NEQ = 4
     Real(8), parameter :: SML = 1.0d-14
-    !!... Shared data
-    Complex(8) :: zfi(4, NP)
-    Common /FAI/ zfi
     !!... Local variables
     Integer    :: i, j, k, m
     Complex(8) :: zsa(MX, NP), zsb(MX, NEQ), zaa(NP, NP), zbb(NP, NEQ)

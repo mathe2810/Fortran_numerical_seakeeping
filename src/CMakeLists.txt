@@ -12,10 +12,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     geometry/modGeometry.F90
 
     ##... Boundary integral equation
-    bem/sdsub.F90
-    bem/sdcal.F90
-    bem/solve.F90
-    bem/kochin.F90
+    bem/modBEM.F90
 
     ##... Hydrodynamic forces & motions
     hydro/force.F90
