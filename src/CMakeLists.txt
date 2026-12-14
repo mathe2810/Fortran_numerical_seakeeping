@@ -18,7 +18,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     ##... Hydrodynamic forces & motions
     hydro/force.F90
     hydro/motion.F90
-    hydro/trcoef.for
+    hydro/trcoef.F90
 )
 
 ##... Compile
