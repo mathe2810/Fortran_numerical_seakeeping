@@ -10,7 +10,7 @@
 Program appBEM2D
     Use modGeometry, only : typLewisSection
     Use modBEM, only : typBEM2D
-    Use modHydro, only : FORCE, MOTION, TRCOEF, iRao, iDif, iRad
+    Use modHydro, only : typSeakeeping
 !! ---------------------------------------------------------------------
 Implicit None
 !! ---------------------------------------------------------------------
@@ -25,6 +25,8 @@ Implicit None
     Type(typLewisSection) :: body
     !!... BEM solver
     Type(typBEM2D) :: bem
+    !!... Seakeeping results
+    Type(typSeakeeping) :: sea
 
     iPrint = 1
     nPrint = 0
@@ -44,9 +46,7 @@ Implicit None
     Call body%Init( nb, nt, h0, sig1, sig2, ogd, kzzb, nPrint )
     Call bem%Init( body )
 
-    open(newunit = iRao, file = "MotionRAO.dat",      status = "replace")
-    open(newunit = iDif, file = "DiffForce.dat",      status = "replace")
-    open(newunit = iRad, file = "RadiationForce.dat", status = "replace")
+    Call sea%Init()
 
     !!... Wave number range K*B/2
     write(6, *) "KB Start, KB End, nK: "
@@ -57,16 +57,13 @@ Implicit None
     loopWaveNumber: do iK = 1, nK
         Call bem%Solve ( body, akb )
         Call bem%Kochin( body, akb, nPrint )
-        Call FORCE ( body, bem, akb, iPrint )
-        Call MOTION( body, akb, iPrint )
-        Call TRCOEF( bem, akb, iPrint )
+        Call sea%Force ( body, bem, akb, iPrint )
+        Call sea%Motion( body, akb, iPrint )
+        Call sea%TrCoef( bem, akb, iPrint )
         akb = akb + dk
     end do loopWaveNumber
 
-    close(iRao)
-    close(iDif)
-    close(iRad)
-
+    Call sea%Destroy()
     Call bem%Destroy()
     Call body%Destroy()
 

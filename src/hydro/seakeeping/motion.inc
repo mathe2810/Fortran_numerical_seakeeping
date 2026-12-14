@@ -7,13 +7,14 @@
 !!              the og terms transfer between the two points.
 !!              Writes the RAO (amplitude and phase) in MotionRAO.dat.
 !! Author : Y. T. CHEN, 1990
-!! Modified by : M. LEON, 2026 (free form)
+!! Modified by : M. LEON, 2026 (free form, method of typSeakeeping)
 !! ---------------------------------------------------------------------
-Subroutine MOTION( body, ak, iPrint )
+Subroutine Motion_typSeakeeping( this, body, ak, iPrint )
     Use modCom, only : pi
     Use modMathPack, only : ZSweep
     Use modGeometry, only : typLewisSection
     Implicit None
+    Class(typSeakeeping), intent(inout) :: this
     Type(typLewisSection), intent(in) :: body
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
@@ -24,7 +25,8 @@ Subroutine MOTION( body, ak, iPrint )
 
     sml = 1.0d-14
 
-    Associate( cMas => body%cMas, c22 => body%c22, og => body%og, kzz => body%kzz, gm => body%gm )
+    Associate( cMas => body%cMas, c22 => body%c22, og => body%og, kzz => body%kzz, gm => body%gm, &
+        &      zab => this%zab, zexf => this%zexf, zMtnO => this%zMtnO, iRao => this%iRao )
 
     !!... Sway
     zaa(1, 1) = -ak * (cMas + zab(1, 1))
@@ -57,8 +59,6 @@ Subroutine MOTION( body, ak, iPrint )
     zMtnO(2) = zMtnG(2)
     zMtnO(3) = zMtnG(3)
 
-    End Associate
-
     !!... RAO : roll is divided by K (roll / (K zeta_a))
     do i = 1, 3
         ampG(i) = abs(zMtnG(i))
@@ -75,5 +75,7 @@ Subroutine MOTION( body, ak, iPrint )
         &   2X,F9.3,' (DEG)' ,/9X, 'HEAVE ',E11.4,2X,F9.3,' (DEG)', &
         &   /9X, 'ROLL ',E11.4,2X,F9.3,' (DEG)')
 620 format(99(1pe15.6))
+
+    End Associate
 
 End Subroutine

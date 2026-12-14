@@ -5,11 +5,12 @@
 !!              and for the freely floating body (diffraction + radiated
 !!              waves). Energy check : CT^2 + CR^2 = 1.
 !! Author : Y. T. CHEN, 1990
-!! Modified by : M. LEON, 2026 (free form)
+!! Modified by : M. LEON, 2026 (free form, method of typSeakeeping)
 !! ---------------------------------------------------------------------
-Subroutine TRCOEF( bem, ak, iPrint )
+Subroutine TrCoef_typSeakeeping( this, bem, ak, iPrint )
     Use modBEM, only : typBEM2D
     Implicit None
+    Class(typSeakeeping), intent(inout) :: this
     Type(typBEM2D), intent(in) :: bem
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint
@@ -20,7 +21,7 @@ Subroutine TRCOEF( bem, ak, iPrint )
 
     zi = (0.0d0, 1.0d0)
 
-    Associate( zha => bem%zha, zhb => bem%zhb )
+    Associate( zha => bem%zha, zhb => bem%zhb, zMtnO => this%zMtnO )
 
     !!... Fixed body
     ztDif = 1.0d0 + zi * zhb(4)

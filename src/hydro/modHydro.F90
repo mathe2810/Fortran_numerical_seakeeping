@@ -1,11 +1,9 @@
 !! ---------------------------------------------------------------------
 !! File : modHydro.F90
 !! Description: Hydrodynamic forces, motions and transmission/reflection
-!!              coefficients (replaces COMMON /FCE/, /MTN/ and /FILEOUT/)
-!!                zab   : complex hydrodynamic coefficients (A - iB)
-!!                zexf  : wave exciting forces
-!!                zMtnO : complex motions about O (waterline)
-!!                iRao, iDif, iRad : units of the result files
+!!              coefficients
+!!                typSeakeeping : results of one wave number and the
+!!                                result files
 !! Author : M. LEON, 2026
 !! ---------------------------------------------------------------------
 Module modHydro
@@ -13,27 +11,24 @@ Module modHydro
 Implicit None
 !! ---------------------------------------------------------------------
 
-    !!... Forces
-    Complex(8) :: zab(3, 3), zexf(3)
-
-    !!... Motions about O
-    Complex(8) :: zMtnO(3)
-
-    !!... Output files
-    Integer :: iRao, iDif, iRad
+!!... Class data: seakeeping results
+#include "seakeeping/seakeeping.typ"
 
 !! ---------------------------------------------------------------------
 Contains
 !! ---------------------------------------------------------------------
 
+!!... Class functions: seakeeping results
+#include "seakeeping/seakeeping.inc"
+
 !!... Added mass, damping and wave exciting forces
-#include "force.inc"
+#include "seakeeping/force.inc"
 
 !!... Equation of motion and RAO
-#include "motion.inc"
+#include "seakeeping/motion.inc"
 
 !!... Transmission and reflection coefficients
-#include "trcoef.inc"
+#include "seakeeping/trcoef.inc"
 
 !! ---------------------------------------------------------------------
 End Module

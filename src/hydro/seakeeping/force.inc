@@ -8,13 +8,14 @@
 !!              Checks : damping from the energy radiated to infinity
 !!              (Kochin functions) and Haskind-Newman relation.
 !! Author : Y. T. CHEN, 1990
-!! Modified by : M. LEON, 2026 (free form)
+!! Modified by : M. LEON, 2026 (free form, method of typSeakeeping)
 !! ---------------------------------------------------------------------
-Subroutine FORCE( body, bem, ak, iPrint )
+Subroutine Force_typSeakeeping( this, body, bem, ak, iPrint )
     Use modCom, only : pi
     Use modGeometry, only : typLewisSection
     Use modBEM, only : typBEM2D
     Implicit None
+    Class(typSeakeeping), intent(inout) :: this
     Type(typLewisSection), intent(in) :: body
     Type(typBEM2D), intent(in)        :: bem
     Integer, intent(in) :: iPrint
@@ -26,7 +27,8 @@ Subroutine FORCE( body, bem, ak, iPrint )
     Complex(8) :: z0, zi
 
     Associate( xq => body%xq, yq => body%yq, vn => body%vn, &
-        &      zfi => bem%zfi, zha => bem%zha, zhb => bem%zhb )
+        &      zfi => bem%zfi, zha => bem%zha, zhb => bem%zhb, &
+        &      zab => this%zab, zexf => this%zexf, iDif => this%iDif, iRad => this%iRad )
 
     z0 = (0.0d0, 0.0d0)
     zi = (0.0d0, 1.0d0)
