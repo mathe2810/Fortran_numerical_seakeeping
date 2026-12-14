@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : zsweep.F90
+!! File : zsweep.inc
 !! Description: Complex linear solver, Gauss-Jordan elimination with
 !!              partial pivoting and several right-hand sides.
 !!              On exit zb contains the solution and za(1,1) is used as

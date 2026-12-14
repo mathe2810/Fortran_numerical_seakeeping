@@ -11,6 +11,7 @@
 !! ---------------------------------------------------------------------
 Subroutine MOTION( ak, iPrint )
     Use modCom, only : pi
+    Use modMathPack, only : ZSweep
     Implicit None
     Real(8), intent(in) :: ak
     Integer, intent(in) :: iPrint

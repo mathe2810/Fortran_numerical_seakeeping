@@ -6,8 +6,7 @@ set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
     com/modCom.F90
 
     ##... Linear solver & special functions
-    mathPack/zsweep.F90
-    mathPack/eze1z.F90
+    mathPack/modMathPack.F90
 
     ##... Body geometry (Lewis form) & hydrostatics
     geometry/offset.F90

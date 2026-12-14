@@ -13,6 +13,7 @@
 !! ---------------------------------------------------------------------
 Subroutine SDCAL( xpi, ypi, ak, nb, zs, zd )
     Use modCom, only : pi
+    Use modMathPack, only : EZE1Z
     Implicit None
     Real(8), intent(in)     :: xpi, ypi, ak
     Integer, intent(in)     :: nb

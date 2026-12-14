@@ -1,5 +1,5 @@
 !! ---------------------------------------------------------------------
-!! File : eze1z.F90
+!! File : eze1z.inc
 !! Description: Computes exp(z) * E1(z) for a complex z = xx + i yy,
 !!              E1 being the exponential integral function.
 !!              ec = real part, es = imaginary part.

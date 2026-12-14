@@ -12,6 +12,7 @@
 !! ---------------------------------------------------------------------
 Subroutine SOLVE( nb, nt, ak )
     Use modCom, only : pi, pi2
+    Use modMathPack, only : ZSweep
     Implicit None
     Integer, intent(in) :: nb, nt
     Real(8), intent(in) :: ak
