@@ -2,7 +2,7 @@ SET(ITEM_PREFIX "APP")
 SET(ITEM_NAME   "appBEM2D")
 
 set(${ITEM_PREFIX}_SRC_${ITEM_NAME}
-    src/appBEM2D.for
+    src/appBEM2D.F90
 )
 
 ##... Compile
