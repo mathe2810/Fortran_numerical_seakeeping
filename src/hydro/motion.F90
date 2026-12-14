@@ -75,7 +75,7 @@ Subroutine MOTION( ak, iPrint )
     write(6, 610) ak, (ampG(i), phaG(i), i = 1, 3)
 610 format(//5X,'+++++ MOTIONS ABOUT ''G'' FOR K*B/2=',F7.3, &
         &   '+++++',/20X,'AMP.',7X,'PHASE',/9X,'SWAY ',E11.4, &
-        &   2X,F9.3,' (DEG)' ,/9X, 'HEAVE ',E11.4,2X,F9.3,' (OEG)', &
+        &   2X,F9.3,' (DEG)' ,/9X, 'HEAVE ',E11.4,2X,F9.3,' (DEG)', &
         &   /9X, 'ROLL ',E11.4,2X,F9.3,' (DEG)')
 620 format(99(1pe15.6))
 
